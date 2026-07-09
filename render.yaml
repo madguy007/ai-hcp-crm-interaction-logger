@@ -4,6 +4,10 @@ databases:
     databaseName: hcp_crm
     user: hcp_crm_user
 
+envVars:
+  - key: PYTHON_VERSI
+    value: 3.12.13
+
 services:
   - type: web
     name: ai-hcp-crm-interaction-logger-api
