@@ -4,10 +4,6 @@ databases:
     databaseName: hcp_crm
     user: hcp_crm_user
 
-envVars:
-  - key: PYTHON_VERSI
-    value: 3.12.13
-
 services:
   - type: web
     name: ai-hcp-crm-interaction-logger-api
@@ -17,14 +13,21 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: python seed.py && uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
+
     envVars:
       - key: DATABASE_URL
         fromDatabase:
           name: ai-hcp-crm-interaction-logger-db
           property: connectionString
+
       - key: GROQ_API_KEY
         sync: false
+
       - key: GROQ_MODEL
         value: llama-3.3-70b-versatile
+
       - key: FRONTEND_ORIGIN
         sync: false
+
+      - key: PYTHON_VERSION
+        value: 3.12.13
