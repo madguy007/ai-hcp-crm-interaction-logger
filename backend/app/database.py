@@ -11,7 +11,15 @@ from app.config import get_settings
 Base = declarative_base()
 
 
-engine = create_engine(get_settings().database_url, future=True)
+def normalize_database_url(url: str) -> str:
+    if url.startswith("postgres://"):
+        return url.replace("postgres://", "postgresql+psycopg://", 1)
+    if url.startswith("postgresql://"):
+        return url.replace("postgresql://", "postgresql+psycopg://", 1)
+    return url
+
+
+engine = create_engine(normalize_database_url(get_settings().database_url), future=True)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, future=True)
 
 
