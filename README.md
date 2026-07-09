@@ -2,6 +2,8 @@
 
 An AI-first Customer Relationship Management MVP for life-science field representatives. The app implements a "Log HCP Interaction" screen where the representative can use the AI Assistant chat as the primary workflow or fill the structured CRM form manually.
 
+[Live App](https://ai-hcp-crm-interaction-logger.vercel.app/) | [Backend Health](https://ai-hcp-crm-interaction-logger-api.onrender.com/api/health)
+
 ![Reference UI](reference/target-ui.png)
 
 ## Key Behaviour
@@ -17,7 +19,7 @@ An AI-first Customer Relationship Management MVP for life-science field represen
 - Frontend: React, Redux Toolkit, Vite, Inter font
 - Backend: Python, FastAPI, SQLAlchemy, Pydantic
 - Agent: LangGraph
-- LLM: Groq, primary model `gemma2-9b-it`
+- LLM: Groq, deployed with `llama-3.3-70b-versatile` after `gemma2-9b-it` decommissioning
 - Database: PostgreSQL
 
 ## Architecture Overview
@@ -72,7 +74,7 @@ Create `backend/.env` from `backend/.env.example`:
 ```env
 DATABASE_URL=postgresql+psycopg://postgres:postgres@localhost:5432/hcp_crm
 GROQ_API_KEY=your_groq_api_key
-GROQ_MODEL=gemma2-9b-it
+GROQ_MODEL=llama-3.3-70b-versatile
 FRONTEND_ORIGIN=http://localhost:5173
 ```
 
