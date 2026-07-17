@@ -23,7 +23,7 @@ const chatSlice = createSlice({
         id: 'guidance',
         role: 'assistant',
         content:
-          "Log interaction details here, for example: 'Met Dr. Smith, discussed Product-X efficacy, positive sentiment, shared brochure' or ask for help.",
+          "Log interaction details here, for example: 'Met Dr. Anjali Sharma, discussed Product-X efficacy, positive sentiment, shared brochure' or ask for help.",
         toolsUsed: []
       }
     ],
